@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        APP_NAME = 'my-application'
+    }
+
     parameters {
         choice(
             name: 'ENV',
@@ -12,7 +16,7 @@ pipeline {
     stages {
         stage('Deploy') {
             steps {
-                echo "Deploying to ${params.ENV}"
+                echo "Deploying ${APP_NAME} to ${params.ENV}"
             }
         }
     }
