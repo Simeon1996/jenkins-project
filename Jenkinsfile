@@ -1,29 +1,18 @@
 pipeline {
     agent any
 
+    parameters {
+        choice(
+            name: 'ENV',
+            choices: ['dev', 'staging', 'production'],
+            description: 'Select deployment environment'
+        )
+    }
+
     stages {
-
-        stage('Checkout') {
-            steps {
-                echo 'Checking out source code'
-            }
-        }
-
-        stage('Build') {
-            steps {
-                echo 'Building application'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                echo 'Testing application'
-            }
-        }
-
         stage('Deploy') {
             steps {
-                echo 'Deploying application'
+                echo "Deploying to ${params.ENV}"
             }
         }
     }
